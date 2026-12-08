@@ -1,9 +1,12 @@
+import logging
 import sys
 import typing as t
 from getpass import getpass, getuser
 
 from piccolo.apps.user.tables import BaseUser
 
+
+logger = logging.getLogger(__name__)
 
 def get_username() -> str:
     default_username = getuser()
@@ -29,7 +32,7 @@ def get_is_admin() -> bool:
         if admin in ("y", "n"):
             break
         else:
-            print("Unrecognised option")
+            logger.info("Unrecognised option")
 
     return admin == "y"
 
@@ -40,7 +43,7 @@ def get_is_superuser() -> bool:
         if superuser in ("y", "n"):
             break
         else:
-            print("Unrecognised option")
+            logger.info("Unrecognised option")
 
     return superuser == "y"
 
@@ -51,7 +54,7 @@ def get_is_active() -> bool:
         if active in ("y", "n"):
             break
         else:
-            print("Unrecognised option")
+            logger.info("Unrecognised option")
 
     return active == "y"
 
@@ -89,4 +92,4 @@ def create(
         superuser=is_superuser,
     )
 
-    print(f"Created User {user.id}")
+    logger.info(f"Created User {user.id}")

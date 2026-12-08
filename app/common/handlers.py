@@ -1,8 +1,11 @@
+import logging
 from fastapi import HTTPException, status
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from http import HTTPStatus
 
+
+logger = logging.getLogger(__name__)
 
 class ErrorCode:
     UNAUTHORIZED_USER = "unauthorized_user"
@@ -99,7 +102,7 @@ def validation_exception_handler(request, exc: RequestValidationError):
 
 
 def internal_server_error_handler(request, exc: Exception):
-    print(exc)
+    logger.info(exc)
     return JSONResponse(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
         content={

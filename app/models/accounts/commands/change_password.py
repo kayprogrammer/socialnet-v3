@@ -1,3 +1,4 @@
+import logging
 import sys
 
 from piccolo.apps.user.commands.create import (
@@ -7,6 +8,8 @@ from piccolo.apps.user.commands.create import (
 )
 from app.models.accounts.tables import User
 
+
+logger = logging.getLogger(__name__)
 
 def change_password():
     """
@@ -21,5 +24,5 @@ def change_password():
 
     User.update_password_sync(user=email, password=password)
 
-    print(f"Updated password for {email}")
-    print("If using session auth, we recommend invalidating this user's session.")
+    logger.info(f"Updated password for {email}")
+    logger.info("If using session auth, we recommend invalidating this user's session.")

@@ -1,6 +1,9 @@
+import logging
 import typing as t
 from app.models.accounts.tables import User
 from piccolo.utils.warnings import Level, colored_string
+
+logger = logging.getLogger(__name__)
 
 if t.TYPE_CHECKING:  # pragma: no cover
     from piccolo.columns import Column
@@ -26,7 +29,7 @@ async def change_permissions(
 
     """
     if not await User.exists().where(User.email == email).run():
-        print(colored_string(f"User {email} doesn't exist!", level=Level.medium))
+        logger.info(colored_string(f"User {email} doesn't exist!", level=Level.medium))
         return
 
     params: t.Dict[t.Union[Column, str], bool] = {}
@@ -43,7 +46,7 @@ async def change_permissions(
     if params:
         await User.update(params).where(User.email == email).run()
     else:
-        print(colored_string("No changes detected", level=Level.medium))
+        logger.info(colored_string("No changes detected", level=Level.medium))
         return
 
-    print(f"Updated permissions for {email}")
+    logger.info(f"Updated permissions for {email}")

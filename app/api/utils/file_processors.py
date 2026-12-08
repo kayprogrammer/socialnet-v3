@@ -1,8 +1,11 @@
+import logging
 from app.core.config import settings
 import time
 import cloudinary
 import cloudinary.uploader
 import mimetypes
+
+logger = logging.getLogger(__name__)
 
 BASE_FOLDER = "socialnet-v3/"
 
@@ -29,7 +32,7 @@ class FileProcessor:
             )
             return {"public_id": key, "signature": signature, "timestamp": timestamp}
         except Exception as e:
-            print(e)
+            logger.info(e)
             pass
 
     def generate_file_url(key, folder, content_type):
@@ -39,7 +42,7 @@ class FileProcessor:
         try:
             return cloudinary.utils.cloudinary_url(key, secure=True)[0]
         except Exception as e:
-            print(e)
+            logger.info(e)
             pass
 
     def upload_file(file, key, folder):
@@ -47,7 +50,7 @@ class FileProcessor:
         try:
             cloudinary.uploader.upload(file, public_id=key, overwrite=True, faces=True)
         except Exception as e:
-            print(e)
+            logger.info(e)
             pass
 
 
